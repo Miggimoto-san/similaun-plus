@@ -1,0 +1,6 @@
+dist/
+*.exe
+*.gguf
+data/
+pictures/
+google.json
