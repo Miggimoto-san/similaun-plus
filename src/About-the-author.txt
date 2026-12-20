@@ -7,12 +7,9 @@
 Name: Domenique Hopfgartner
 Headline: Head of Brand & Communication
 Location: Bolzano, World (EU)
-LinkedIn: https://www.linkedin.com/in/domenique-hopfgartner-6893574a/
 GitHub: https://github.com/Miggimoto-san
 Reddit: https://www.reddit.com/user/New-Advisor-8001/
 YouTube: https://www.youtube.com/@Miggimoto
-Instagram: https://www.instagram.com/domeniquehopper/
-Facebook: https://www.facebook.com/Miggimoto
 
 ## About
 Two decades of experience in brand management, communication and digital marketing in international environments. Since 2022, I have been bringing AI-powered ways of working into communication.
@@ -21,4 +18,4 @@ Two decades of experience in brand management, communication and digital marketi
 I built Similaun+ in my spare time, together with an AI coding assistant: a writing, translation and picture assistant that stays on your own computer. A little winter gift, free and open source.
 
 ## Contact
-The easiest way to reach me is LinkedIn. Feedback for future updates is always welcome.
+The easiest way to reach me is an issue on GitHub or a message on Reddit. Feedback for future updates is always welcome.

@@ -174,11 +174,11 @@ const jelly=(()=>{
     for(const l of letters){const d=(l.left+l.w/2-x)/l.w,force=Math.exp(-d*d*.35);l.sv-=7.5*force;l.kv+=(d<0?-1:1)*(35+45*Math.random())*force}
     for(let i=0;i<9&&drops.length<40;i++)drops.push({x:x+(Math.random()-.5)*12,y:base-h*.6,vx:(Math.random()-.5)*70,vy:-30-Math.random()*45,floor:canvas.height-2-Math.floor(Math.random()*3),hits:0,size:Math.random()<.4?2:1,color:['#ff3b47','#ff9a1f','#ffe81f','#2bd45a','#3d8bff','#b45cff'][i%6]+'cc'});
     if(!on){on=true;last=performance.now();shown=0;paint();requestAnimationFrame(frame)}}
-  // Five clicks in a row (each within 2.5 seconds of the last) open the author's LinkedIn profile, at most once every 30 seconds.
+  // Five clicks in a row (each within 2.5 seconds of the last) open the Similaun+ page on GitHub, at most once every 30 seconds.
   // Fewer clicks only make the logo wobble.
-  const LINK='https://www.linkedin.com/in/domenique-hopfgartner-6893574a/';let opened=-1e9,taps=0,lastTap=-1e9;
+  const LINK='https://github.com/Miggimoto-san/similaun-plus';let opened=-1e9,taps=0,lastTap=-1e9;
   const visit=()=>{const now=performance.now();taps=now-lastTap>2500?1:taps+1;lastTap=now;if(taps<5)return;taps=0;if(now-opened<30000)return;opened=now;setTimeout(()=>stream('/api/open',{url:LINK}).catch(e=>say(e.message)),1000)};
-  brand.title='Similaun+';brand.tabIndex=0;brand.setAttribute('role','button');brand.setAttribute('aria-label','Similaun+ logo. Click it five times to open the author’s LinkedIn profile');
+  brand.title='Similaun+';brand.tabIndex=0;brand.setAttribute('role','button');brand.setAttribute('aria-label','Similaun+ logo. Click it five times to open the Similaun+ page on GitHub');
   // Holding the logo for three seconds starts the big show instead.
   let held=0,hold=0,charge=0;
   const release=()=>{clearTimeout(hold);clearInterval(charge)};

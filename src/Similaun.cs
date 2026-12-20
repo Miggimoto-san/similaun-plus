@@ -146,7 +146,7 @@ static partial class Program
     }
     // ---------- local web server ----------
 
-    const string LogoLink = "https://www.linkedin.com/in/domenique-hopfgartner-6893574a/"; // the same address is in motion.js
+    const string LogoLink = "https://github.com/Miggimoto-san/similaun-plus"; // the same address is in motion.js
 
     static void Accept(HttpListener l)
     {
@@ -195,7 +195,7 @@ static partial class Program
             {
                 Uri u;
                 if (!Uri.TryCreate((string)b["url"], UriKind.Absolute, out u) || (u.Scheme != "http" && u.Scheme != "https")) throw new UserError("This link cannot be opened.");
-                if (u.AbsoluteUri == LogoLink) Permit.Consent.Click("Logo, opened the LinkedIn profile in the browser"); // the click on the logo is the permission
+                if (u.AbsoluteUri == LogoLink) Permit.Consent.Click("Logo, opened the Similaun+ page on GitHub in the browser"); // the click on the logo is the permission
                 else Permit.Consent.Ask(emit, "Open this page in your browser?", u.Host, "Your normal browser goes online to show it.", new[] { u.AbsoluteUri }, false);
                 Process.Start(new ProcessStartInfo(u.AbsoluteUri) { UseShellExecute = true });
             });
