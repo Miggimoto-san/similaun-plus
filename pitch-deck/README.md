@@ -1,6 +1,6 @@
 # Similaun+ pitch deck
 
-10 slides: what Similaun+ is, how it is installed and built, and how the launch campaign works.
+4 slides: what Similaun+ is, how it is installed and how it is built. All links in the PDFs are clickable.
 
 - [English (PDF)](Similaun-Plus-Pitch-EN.pdf)
 - [Deutsch (PDF)](Similaun-Plus-Pitch-DE.pdf)
