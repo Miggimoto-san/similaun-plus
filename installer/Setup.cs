@@ -486,6 +486,49 @@ class Installer
         if (!ok) throw new Exception("Model download failed: " + (error ?? model));
     }
 
+    // Creates the model "similaun" through Ollama's local interface. The command line "ollama create -f Modelfile"
+    // stays only as a fallback: newer Ollama versions on Windows read "FROM deepseek-r1:8b" as a file name and fail.
+    void CreateModel(string name, string modelfile)
+    {
+        string text = File.ReadAllText(modelfile), error = null;
+        var json = new StringBuilder("{\"model\":" + JsonText(name) + ",\"from\":" + JsonText(Regex.Match(text, @"^FROM\s+(\S+)", RegexOptions.Multiline).Groups[1].Value) + ",\"stream\":false,\"parameters\":{");
+        bool first = true;
+        foreach (Match p in Regex.Matches(text, @"^PARAMETER\s+(\S+)\s+(.+?)\s*$", RegexOptions.Multiline))
+        {
+            double n; string v = p.Groups[2].Value;
+            json.Append((first ? "" : ",") + JsonText(p.Groups[1].Value) + ":" + (double.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out n) ? v : JsonText(v.Trim('"'))));
+            first = false;
+        }
+        json.Append("}");
+        var system = Regex.Match(text, "^SYSTEM\\s+\"\"\"([\\s\\S]*?)\"\"\"", RegexOptions.Multiline);
+        if (system.Success) json.Append(",\"system\":" + JsonText(system.Groups[1].Value));
+        json.Append("}");
+        try
+        {
+            var r = (HttpWebRequest)WebRequest.Create("http://127.0.0.1:11434/api/create");
+            r.Method = "POST"; r.Proxy = null; r.ContentType = "application/json"; r.Timeout = 600000; r.ReadWriteTimeout = 600000;
+            var b = Encoding.UTF8.GetBytes(json.ToString()); using (var s = r.GetRequestStream()) s.Write(b, 0, b.Length);
+            using (var res = r.GetResponse()) using (var rd = new StreamReader(res.GetResponseStream()))
+                if (rd.ReadToEnd().Contains("\"success\"")) { Step("  created through Ollama's local interface"); return; }
+        }
+        catch (WebException e)
+        {
+            try { using (var rd = new StreamReader(e.Response.GetResponseStream())) error = rd.ReadToEnd(); } catch { error = e.Message; }
+        }
+        Step("  local interface: " + (error ?? "no answer") + ", trying the command line");
+        Run(OllamaExe, "create " + name + " -f Modelfile", false, Path.GetDirectoryName(modelfile));
+    }
+
+    static string JsonText(string s)
+    {
+        var sb = new StringBuilder("\"");
+        foreach (char c in s)
+            if (c == '"' || c == '\\') sb.Append('\\').Append(c);
+            else if (c < ' ') sb.Append("\\u" + ((int)c).ToString("x4"));
+            else sb.Append(c);
+        return sb.Append('"').ToString();
+    }
+
     // Models copied from another computer (the folder "models" of Ollama) make an installation possible without internet.
     static void CopyTree(string from, string to)
     {
@@ -536,7 +579,7 @@ class Installer
             Phase("s_text");
             if (!HasModel(baseModel)) Pull(baseModel);
             Step("ollama create similaun");
-            Run(OllamaExe, "create similaun -f Modelfile", false, Path.Combine(O.Dir, "source"));
+            CreateModel("similaun", Path.Combine(O.Dir, @"source\Modelfile"));
             if (O.Seeing && !HasModel("qwen3-vl:8b-instruct")) { Phase("s_seeing"); Pull("qwen3-vl:8b-instruct"); }
         }
         finally { if (own != null) try { own.Kill(); } catch { } }
