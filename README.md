@@ -48,7 +48,7 @@ Details: [INSTALL.md](INSTALL.md).
 `powershell -ExecutionPolicy Bypass -File installer\build-setup.ps1` creates the Setup with the C# compiler that comes with Windows.
 
 ## Pitch deck
-What Similaun+ is, how it works and how it is being shared, in 10 slides: [English (PDF)](pitch-deck/Similaun-Plus-Pitch-EN.pdf) · [Deutsch (PDF)](pitch-deck/Similaun-Plus-Pitch-DE.pdf)
+What Similaun+ is, how to install it and how it works, in 4 slides: [English (PDF)](pitch-deck/Similaun-Plus-Pitch-EN.pdf) · [Deutsch (PDF)](pitch-deck/Similaun-Plus-Pitch-DE.pdf)
 
 ## About
 A side project from South Tyrol, built together with an AI coding assistant (Claude). A little winter gift to anyone who is curious.
