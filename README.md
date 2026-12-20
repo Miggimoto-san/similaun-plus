@@ -6,6 +6,9 @@
 
 Similaun+ is a small Windows app around local, open-weight models. It is free, open source (MIT) and needs no account or subscription. After installation it works without internet, and it asks before it goes online.
 
+## ⬇️ Download
+**[Download Similaun-Plus-Setup.exe](https://github.com/Miggimoto-san/similaun-plus/raw/main/download/Similaun-Plus-Setup.exe)** (Windows 10/11, 64 bit, about 0.9 MB; the models are fetched during setup) · checksum: [download/SHA256.txt](download/SHA256.txt) · also in the [latest release](../../releases/latest)
+
 [Deutsch](#deutsch) · [Italiano](#italiano) · [Installation guide](INSTALL.md)
 
 ## Features
@@ -34,7 +37,7 @@ Developed on one laptop (RTX 4070 Laptop 8 GB, Ryzen 9, 32 GB RAM) and tested on
 
 ![Install Similaun+ in 7 steps](docs/install-guide-en.png)
 
-1. **Download** `Similaun-Plus-Setup.exe` from the [latest release](../../releases/latest).
+1. **Download** [`Similaun-Plus-Setup.exe`](https://github.com/Miggimoto-san/similaun-plus/raw/main/download/Similaun-Plus-Setup.exe) (in the folder [download](download/) or the [latest release](../../releases/latest)).
 2. **Open** it with a double-click. The file is not signed: if Windows warns, click **More info → Run anyway**. No admin rights needed.
 3. **Pick your language:** English, Deutsch or Italiano. Setup tells you right away how long it takes.
 4. **Performance:** Setup recognises your computer and preselects the right template. Just click Next.
