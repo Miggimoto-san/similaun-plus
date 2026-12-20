@@ -56,7 +56,7 @@ What Similaun+ is, how to install it and how it works, in 4 slides: [English (PD
 ## About
 A side project from South Tyrol, built together with an AI coding assistant (Claude). A little winter gift to anyone who is curious.
 
-**Follow along and send feedback:** [GitHub](https://github.com/Miggimoto-san) · [YouTube](https://www.youtube.com/@Miggimoto) · [Reddit](https://www.reddit.com/user/New-Advisor-8001/)
+**Follow along and send feedback:** [GitHub](https://github.com/Miggimoto-san) · [YouTube](https://www.youtube.com/@SimilaunPlus) · [Reddit](https://www.reddit.com/user/New-Advisor-8001/)
 
 **A spare-time project.** Similaun+ is and will stay a spare-time project. I don't offer active support, but I'm always happy to get feedback for future updates: open an [issue](../../issues).
 
